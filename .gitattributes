@@ -1,0 +1,4 @@
+backend/upstream_baseline/** text eol=lf
+*.png binary
+backend/docs/openapi.json text eol=lf
+docs/test_metrics.json text eol=lf

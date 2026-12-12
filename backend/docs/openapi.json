@@ -1,0 +1,1396 @@
+{
+  "components": {
+    "schemas": {
+      "AuditEvent": {
+        "description": "Single SQLite WAL audit trail record.",
+        "properties": {
+          "contract_id": {
+            "title": "Contract Id",
+            "type": "string"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "diagnostic_preview": {
+            "title": "Diagnostic Preview",
+            "type": "string"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "latency_ms": {
+            "title": "Latency Ms",
+            "type": "number"
+          },
+          "mode": {
+            "title": "Mode",
+            "type": "string"
+          },
+          "redactions_count": {
+            "title": "Redactions Count",
+            "type": "integer"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "request_id",
+          "contract_id",
+          "mode",
+          "status",
+          "error_code",
+          "latency_ms",
+          "redactions_count",
+          "diagnostic_preview"
+        ],
+        "title": "AuditEvent",
+        "type": "object"
+      },
+      "AuditEventsResponse": {
+        "description": "Recent SQLite WAL audit events response.",
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/AuditEvent"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "synchronous": {
+            "title": "Synchronous",
+            "type": "string"
+          },
+          "total_events": {
+            "title": "Total Events",
+            "type": "integer"
+          },
+          "wal_mode": {
+            "title": "Wal Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "wal_mode",
+          "synchronous",
+          "total_events",
+          "events"
+        ],
+        "title": "AuditEventsResponse",
+        "type": "object"
+      },
+      "BaselineOutcome": {
+        "description": "Result from the unmodified upstream keleshev/schema baseline.",
+        "properties": {
+          "diagnostics": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Diagnostics",
+            "type": "array"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "latency_ms": {
+            "title": "Latency Ms",
+            "type": "number"
+          },
+          "leaked_secrets": {
+            "title": "Leaked Secrets",
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "PASSED",
+              "FAILED",
+              "CRASHED",
+              "SKIPPED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "valid": {
+            "title": "Valid",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "valid",
+          "latency_ms",
+          "leaked_secrets",
+          "diagnostics"
+        ],
+        "title": "BaselineOutcome",
+        "type": "object"
+      },
+      "BatchItemResult": {
+        "description": "Per-item summary in a batch validation response.",
+        "properties": {
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "latency_ms": {
+            "title": "Latency Ms",
+            "type": "number"
+          },
+          "redactions_count": {
+            "title": "Redactions Count",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "PASSED",
+              "FAILED",
+              "BLOCKED"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "index",
+          "status",
+          "latency_ms",
+          "redactions_count"
+        ],
+        "title": "BatchItemResult",
+        "type": "object"
+      },
+      "BatchValidateRequest": {
+        "description": "Batch payload validation request.",
+        "properties": {
+          "contract_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contract Id"
+          },
+          "contract_schema": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contract Schema"
+          },
+          "max_depth": {
+            "default": 64,
+            "maximum": 128.0,
+            "minimum": 4.0,
+            "title": "Max Depth",
+            "type": "integer"
+          },
+          "max_nodes": {
+            "default": 25000,
+            "maximum": 100000.0,
+            "minimum": 10.0,
+            "title": "Max Nodes",
+            "type": "integer"
+          },
+          "mode": {
+            "default": "hardened",
+            "enum": [
+              "hardened",
+              "upstream_baseline",
+              "compare"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "payloads": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Payloads",
+            "type": "array"
+          }
+        },
+        "required": [
+          "payloads"
+        ],
+        "title": "BatchValidateRequest",
+        "type": "object"
+      },
+      "BatchValidateResponse": {
+        "description": "Aggregate batch validation response.",
+        "properties": {
+          "blocked_count": {
+            "title": "Blocked Count",
+            "type": "integer"
+          },
+          "failed_count": {
+            "title": "Failed Count",
+            "type": "integer"
+          },
+          "p50_ms": {
+            "title": "P50 Ms",
+            "type": "number"
+          },
+          "p95_ms": {
+            "title": "P95 Ms",
+            "type": "number"
+          },
+          "passed_count": {
+            "title": "Passed Count",
+            "type": "integer"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/BatchItemResult"
+            },
+            "title": "Results",
+            "type": "array"
+          },
+          "thermal_state": {
+            "enum": [
+              "NOMINAL",
+              "THROTTLED",
+              "TRIPPED"
+            ],
+            "title": "Thermal State",
+            "type": "string"
+          },
+          "total_items": {
+            "title": "Total Items",
+            "type": "integer"
+          },
+          "total_redactions": {
+            "title": "Total Redactions",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "request_id",
+          "total_items",
+          "passed_count",
+          "failed_count",
+          "blocked_count",
+          "total_redactions",
+          "p50_ms",
+          "p95_ms",
+          "thermal_state",
+          "results"
+        ],
+        "title": "BatchValidateResponse",
+        "type": "object"
+      },
+      "BenchmarksLatestResponse": {
+        "description": "Fail-closed benchmark metrics and source provenance status.",
+        "properties": {
+          "ci_gates_passed": {
+            "title": "Ci Gates Passed",
+            "type": "integer"
+          },
+          "ci_gates_total": {
+            "title": "Ci Gates Total",
+            "type": "integer"
+          },
+          "drift_detected": {
+            "title": "Drift Detected",
+            "type": "boolean"
+          },
+          "drifted_files": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Drifted Files",
+            "type": "array"
+          },
+          "metrics": {
+            "additionalProperties": true,
+            "title": "Metrics",
+            "type": "object"
+          },
+          "provenance_verified": {
+            "title": "Provenance Verified",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "provenance_verified",
+          "drift_detected",
+          "drifted_files",
+          "ci_gates_passed",
+          "ci_gates_total",
+          "metrics"
+        ],
+        "title": "BenchmarksLatestResponse",
+        "type": "object"
+      },
+      "ContractPreset": {
+        "description": "Built-in edge AI validation contract preset.",
+        "properties": {
+          "adversarial_payload": {
+            "title": "Adversarial Payload",
+            "type": "string"
+          },
+          "contract_schema": {
+            "additionalProperties": true,
+            "title": "Contract Schema",
+            "type": "object"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "format": {
+            "enum": [
+              "json_schema",
+              "schema_dsl"
+            ],
+            "title": "Format",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "sample_payload": {
+            "title": "Sample Payload",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "description",
+          "format",
+          "contract_schema",
+          "sample_payload",
+          "adversarial_payload"
+        ],
+        "title": "ContractPreset",
+        "type": "object"
+      },
+      "ContractsResponse": {
+        "description": "Collection of built-in contract presets.",
+        "properties": {
+          "contracts": {
+            "items": {
+              "$ref": "#/components/schemas/ContractPreset"
+            },
+            "title": "Contracts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "contracts"
+        ],
+        "title": "ContractsResponse",
+        "type": "object"
+      },
+      "DiagnosticEntry": {
+        "description": "Single validation diagnostic entry.",
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "code",
+          "message"
+        ],
+        "title": "DiagnosticEntry",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "description": "Sanitized machine-readable API error.",
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "error_code": {
+            "title": "Error Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail",
+          "error_code"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "HardenedOutcome": {
+        "description": "Result from the hardened contract validation engine.",
+        "properties": {
+          "diagnostics": {
+            "items": {
+              "$ref": "#/components/schemas/DiagnosticEntry"
+            },
+            "title": "Diagnostics",
+            "type": "array"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "latency_ms": {
+            "title": "Latency Ms",
+            "type": "number"
+          },
+          "max_depth_seen": {
+            "title": "Max Depth Seen",
+            "type": "integer"
+          },
+          "nodes_visited": {
+            "title": "Nodes Visited",
+            "type": "integer"
+          },
+          "normalized_payload": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Normalized Payload"
+          },
+          "redacted_classes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Redacted Classes",
+            "type": "array"
+          },
+          "redactions_count": {
+            "title": "Redactions Count",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "PASSED",
+              "FAILED",
+              "BLOCKED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "valid": {
+            "title": "Valid",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "valid",
+          "latency_ms",
+          "nodes_visited",
+          "max_depth_seen",
+          "redactions_count",
+          "redacted_classes",
+          "diagnostics"
+        ],
+        "title": "HardenedOutcome",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "description": "Service liveness and guardrail summary.",
+        "properties": {
+          "ram_within_cap": {
+            "title": "Ram Within Cap",
+            "type": "boolean"
+          },
+          "service": {
+            "title": "Service",
+            "type": "string"
+          },
+          "status": {
+            "const": "ok",
+            "title": "Status",
+            "type": "string"
+          },
+          "thermal_state": {
+            "enum": [
+              "NOMINAL",
+              "THROTTLED",
+              "TRIPPED"
+            ],
+            "title": "Thermal State",
+            "type": "string"
+          },
+          "upstream_commit": {
+            "title": "Upstream Commit",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "service",
+          "version",
+          "upstream_commit",
+          "thermal_state",
+          "ram_within_cap"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "RedactRequest": {
+        "description": "Direct credential redaction request.",
+        "properties": {
+          "text": {
+            "maxLength": 1048576,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "RedactRequest",
+        "type": "object"
+      },
+      "RedactResponse": {
+        "description": "Credential redaction output.",
+        "properties": {
+          "classes_detected": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Classes Detected",
+            "type": "array"
+          },
+          "redacted_text": {
+            "title": "Redacted Text",
+            "type": "string"
+          },
+          "spans": {
+            "items": {
+              "$ref": "#/components/schemas/RedactionSpan"
+            },
+            "title": "Spans",
+            "type": "array"
+          },
+          "total_redactions": {
+            "title": "Total Redactions",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "redacted_text",
+          "total_redactions",
+          "classes_detected",
+          "spans"
+        ],
+        "title": "RedactResponse",
+        "type": "object"
+      },
+      "RedactionSpan": {
+        "description": "Exact detected secret span.",
+        "properties": {
+          "end": {
+            "title": "End",
+            "type": "integer"
+          },
+          "length": {
+            "title": "Length",
+            "type": "integer"
+          },
+          "replacement": {
+            "title": "Replacement",
+            "type": "string"
+          },
+          "secret_class": {
+            "title": "Secret Class",
+            "type": "string"
+          },
+          "start": {
+            "title": "Start",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "secret_class",
+          "start",
+          "end",
+          "length",
+          "replacement"
+        ],
+        "title": "RedactionSpan",
+        "type": "object"
+      },
+      "TelemetryResponse": {
+        "description": "Live Raspberry Pi 4B RAM, thermal, SQLite WAL, and baseline integrity status.",
+        "properties": {
+          "headroom_mb": {
+            "title": "Headroom Mb",
+            "type": "number"
+          },
+          "process_rss_mb": {
+            "title": "Process Rss Mb",
+            "type": "number"
+          },
+          "ram_cap_mb": {
+            "title": "Ram Cap Mb",
+            "type": "integer"
+          },
+          "ram_within_cap": {
+            "title": "Ram Within Cap",
+            "type": "boolean"
+          },
+          "sqlite_synchronous": {
+            "title": "Sqlite Synchronous",
+            "type": "string"
+          },
+          "sqlite_wal_mode": {
+            "title": "Sqlite Wal Mode",
+            "type": "string"
+          },
+          "system_total_mb": {
+            "title": "System Total Mb",
+            "type": "number"
+          },
+          "system_used_mb": {
+            "title": "System Used Mb",
+            "type": "number"
+          },
+          "thermal_c": {
+            "title": "Thermal C",
+            "type": "number"
+          },
+          "thermal_state": {
+            "enum": [
+              "NOMINAL",
+              "THROTTLED",
+              "TRIPPED"
+            ],
+            "title": "Thermal State",
+            "type": "string"
+          },
+          "thermal_trip_c": {
+            "title": "Thermal Trip C",
+            "type": "number"
+          },
+          "thermal_warn_c": {
+            "title": "Thermal Warn C",
+            "type": "number"
+          },
+          "upstream_baseline_verified": {
+            "title": "Upstream Baseline Verified",
+            "type": "boolean"
+          },
+          "upstream_meta_sha256": {
+            "title": "Upstream Meta Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ram_cap_mb",
+          "process_rss_mb",
+          "system_used_mb",
+          "system_total_mb",
+          "headroom_mb",
+          "ram_within_cap",
+          "thermal_c",
+          "thermal_warn_c",
+          "thermal_trip_c",
+          "thermal_state",
+          "sqlite_wal_mode",
+          "sqlite_synchronous",
+          "upstream_baseline_verified",
+          "upstream_meta_sha256"
+        ],
+        "title": "TelemetryResponse",
+        "type": "object"
+      },
+      "ValidateRequest": {
+        "description": "Payload validation request.",
+        "properties": {
+          "contract_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contract Id"
+          },
+          "contract_schema": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contract Schema"
+          },
+          "max_depth": {
+            "default": 64,
+            "maximum": 128.0,
+            "minimum": 4.0,
+            "title": "Max Depth",
+            "type": "integer"
+          },
+          "max_nodes": {
+            "default": 25000,
+            "maximum": 100000.0,
+            "minimum": 10.0,
+            "title": "Max Nodes",
+            "type": "integer"
+          },
+          "mode": {
+            "default": "compare",
+            "enum": [
+              "hardened",
+              "upstream_baseline",
+              "compare"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "payload_text": {
+            "maxLength": 2097152,
+            "minLength": 1,
+            "title": "Payload Text",
+            "type": "string"
+          },
+          "record_audit": {
+            "default": true,
+            "title": "Record Audit",
+            "type": "boolean"
+          },
+          "redact_diagnostics": {
+            "default": true,
+            "description": "Credential masking is mandatory in diagnostics.",
+            "title": "Redact Diagnostics",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "payload_text"
+        ],
+        "title": "ValidateRequest",
+        "type": "object"
+      },
+      "ValidateResponse": {
+        "description": "Combined single-payload validation response.",
+        "properties": {
+          "baseline": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BaselineOutcome"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "contract_id": {
+            "title": "Contract Id",
+            "type": "string"
+          },
+          "hardened": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HardenedOutcome"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mode": {
+            "enum": [
+              "hardened",
+              "upstream_baseline",
+              "compare"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "pickle_blocked": {
+            "title": "Pickle Blocked",
+            "type": "boolean"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "rfc8259_admitted": {
+            "title": "Rfc8259 Admitted",
+            "type": "boolean"
+          },
+          "thermal_state": {
+            "enum": [
+              "NOMINAL",
+              "THROTTLED",
+              "TRIPPED"
+            ],
+            "title": "Thermal State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "contract_id",
+          "mode",
+          "rfc8259_admitted",
+          "pickle_blocked",
+          "thermal_state"
+        ],
+        "title": "ValidateResponse",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Hardened CPU-local schema contract validation and credential redaction gate for Raspberry Pi 4B.",
+    "title": "schema-pi-contract-gate",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/audit/events": {
+      "get": {
+        "operationId": "audit_events_api_audit_events_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditEventsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Audit Events",
+        "tags": [
+          "audit"
+        ]
+      }
+    },
+    "/api/benchmarks/latest": {
+      "get": {
+        "operationId": "latest_benchmarks_api_benchmarks_latest_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarksLatestResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Latest Benchmarks",
+        "tags": [
+          "benchmarks"
+        ]
+      }
+    },
+    "/api/contracts": {
+      "get": {
+        "operationId": "list_contracts_api_contracts_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContractsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "List Contracts",
+        "tags": [
+          "contracts"
+        ]
+      }
+    },
+    "/api/redact": {
+      "post": {
+        "operationId": "redact_text_api_redact_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedactRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RedactResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Redact Text",
+        "tags": [
+          "security"
+        ]
+      }
+    },
+    "/api/system/telemetry": {
+      "get": {
+        "operationId": "system_telemetry_api_system_telemetry_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelemetryResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "System Telemetry",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/api/validate": {
+      "post": {
+        "operationId": "validate_payload_api_validate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValidateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidateResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Validate Payload",
+        "tags": [
+          "validation"
+        ]
+      }
+    },
+    "/api/validate/batch": {
+      "post": {
+        "operationId": "validate_batch_api_validate_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchValidateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchValidateResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Validate Batch",
+        "tags": [
+          "validation"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "system"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "schema-pi-contract-gate"
+version = "1.0.0"
+description = "Hardened CPU-local schema contract validation, strict RFC-8259 admission, and 15-class OOD credential redaction gateway for Raspberry Pi 4B embedded AI workflows."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "pydantic>=2.7.0",
+    "psutil>=5.9.0",
+    "uvicorn>=0.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.27.0",
+    "mypy>=1.10.0",
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+    "types-psutil>=5.9.0",
+]
+
+[tool.setuptools]
+packages = ["schema_pi_gate", "schema_pi_gate.upstream_baseline"]
+include-package-data = false
+
+[tool.setuptools.package-dir]
+schema_pi_gate = "backend/src/schema_pi_gate"
+"schema_pi_gate.upstream_baseline" = "backend/upstream_baseline"
+
+[tool.setuptools.package-data]
+"schema_pi_gate.upstream_baseline" = [
+    "LICENSE-MIT", "README.rst", "UPSTREAM_META.json", "pyproject.toml",
+    "schema/__init__.py", "schema/py.typed",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["backend/src", "tests/backend", "benchmarks"]
+exclude = ["backend/upstream_baseline"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "backend/src"
+exclude = ["backend/upstream_baseline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/backend"]
+pythonpath = ["backend/src"]
+addopts = "-p no:cacheprovider"

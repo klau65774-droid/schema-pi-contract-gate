@@ -1,0 +1,53 @@
+{
+  "canonical_eol": "LF",
+  "files": [
+    {
+      "bytes": 1086,
+      "git_blob_sha1": "c443029a2c11e203d8ceeb94f64426a8194522a3",
+      "path": "LICENSE-MIT",
+      "sha256": "f4360ca8f779e6a673cd2882f73419bc2c5f74184fd9db91d2e86a368cc04e0b"
+    },
+    {
+      "bytes": 33192,
+      "git_blob_sha1": "03829a877a8be4469c4aca3f28802f3d7c22927e",
+      "path": "README.rst",
+      "sha256": "926f5c225f5b113db249d54f8d2025cb36a859aacfa8fc108e65adedaf41f175"
+    },
+    {
+      "bytes": 128,
+      "git_blob_sha1": "9c8ca59ca5fea285b4dfe02cc5873ba6075e2a6d",
+      "path": "pyproject.toml",
+      "sha256": "f8236fe3b1d99681e49e99ca9a26313760fa424b7bc1c8e8011f26740e5de0b8"
+    },
+    {
+      "bytes": 37766,
+      "git_blob_sha1": "10d6e8a68c67a0510f73a55b7bd6ec19c7a41c17",
+      "path": "schema/__init__.py",
+      "sha256": "a238b2743dfd9657abdf1b1dc63467efe1d53048bc82a5f92a3d277547dc894e"
+    },
+    {
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "schema/py.typed",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5709,
+      "git_blob_sha1": "5d6c69a0b2f20c660180961fd3338b221018f3d9",
+      "path": "test_mypy_use_callable.py",
+      "sha256": "062e7dd2d5e8ae1c2b7a18da85f1a2052cf901a86a88bf09db3cef3a8a70c6b7"
+    },
+    {
+      "bytes": 65517,
+      "git_blob_sha1": "4d784560af238e1474cad1438b72f483de2dd178",
+      "path": "test_schema.py",
+      "sha256": "7de2063efe6871db1e9343c7c2efdd66a692da98afa9059b32ebb21687dd98ce"
+    }
+  ],
+  "meta_sha256": "c3ae31ec9199d3e6e51dba590404cefd1e7101109f553420ad84a51c13709f43",
+  "upstream_commit": "310a1239b62f500284ce3bd91b7dabf70467f23e",
+  "upstream_commit_date": "2026-06-20T10:39:05+01:00",
+  "upstream_license": "MIT",
+  "upstream_owner": "keleshev",
+  "upstream_repo": "https://github.com/keleshev/schema"
+}
