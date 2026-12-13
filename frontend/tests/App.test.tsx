@@ -254,4 +254,21 @@ describe('Pi Schema Contract Gate App', () => {
     expect(screen.queryByText('96.89%')).toBeNull();
     expect(container.querySelector('.kpi-card:last-child .is-pass')).toBeNull();
   });
+
+  it('switches UI chrome cleanly between English and Chinese via EN / 中文 toggle', async () => {
+    localStorage.removeItem('pi-gate-lang');
+    render(<App />);
+    expect(screen.getByRole('tab', { name: 'Validator' })).toBeInTheDocument();
+    const langBtn = screen.getByRole('button', { name: /Switch language/i });
+    fireEvent.click(langBtn);
+
+    expect(document.documentElement.lang).toBe('zh-CN');
+    expect(screen.getByRole('tab', { name: '契约校验' })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: '凭证脱敏' })).toBeInTheDocument();
+    expect(screen.getByText('立即校验')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /切换语言/i }));
+    expect(document.documentElement.lang).toBe('en');
+    expect(screen.getByRole('tab', { name: 'Validator' })).toBeInTheDocument();
+  });
 });

@@ -34,9 +34,13 @@ flowchart LR
 
 这些数据来自本地 CPU。4 GB 上限与温控采用树莓派预算及模拟温度。尚无实体树莓派测量。707 例来自统一测试集，含旧版草案语义。硬化引擎支持有限的 JSON Schema 子集，4 个 SchemaStore 正例因不支持的正则表达式或未解析引用而被拒绝。上游源码保持原样，适配器只转换部分约束并使用安全正则匹配。220 键加速比仅适用于该项工作负载。完整发布结论见[审计报告](docs/AUDIT_AND_TEST_REPORT.md)。
 
-## 控制台实时界面（Apple HIG 浅色 / 深色）
+## 控制台实时界面（Warm Swiss Editorial Inspector · 浅色 / 深色 · 中英双语）
 
-| 校验对比台（1440 浅色） | 对抗探测与无假绿（1440 深色） |
+| 中文契约校验审查台（1440 浅色） | 中文 15 类凭证取证脱敏台（1440 深色） |
+| :---: | :---: |
+| ![Validator Desktop Light ZH](docs/screenshots/08_desktop_1440_light_validator_zh.png) | ![Redaction Desktop Dark ZH](docs/screenshots/09_desktop_1440_dark_redaction_zh.png) |
+
+| 校验对比台（1440 浅色 EN） | 对抗探测与无假绿（1440 深色 EN） |
 | :---: | :---: |
 | ![Validator Desktop Light](docs/screenshots/01_desktop_1440_light_validator.png) | ![Adversarial Dark](docs/screenshots/02_desktop_1440_dark_validator_adv.png) |
 
@@ -44,7 +48,7 @@ flowchart LR
 | :---: | :---: | :---: |
 | ![Benchmarks](docs/screenshots/03_desktop_1440_light_benchmarks.png) | ![Redaction](docs/screenshots/04_desktop_1440_dark_redaction.png) | ![Audit Log](docs/screenshots/05_desktop_1440_light_audit.png) |
 
-| 768px 平板单行流水线 | 375px 移动端双行顶栏 |
+| 768px 平板自适应视图 | 375px 移动端双行顶栏 |
 | :---: | :---: |
 | ![Tablet 768](docs/screenshots/06_tablet_768_light_validator.png) | ![Mobile 375](docs/screenshots/07_mobile_375_dark_validator.png) |
 

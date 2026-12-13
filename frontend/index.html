@@ -8,13 +8,25 @@
     <script>
       (function () {
         try {
+          var params = new URLSearchParams(window.location.search);
+          var urlTheme = params.get('theme');
           var stored = localStorage.getItem('pi-gate-theme');
           var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var theme = stored === 'dark' || stored === 'light' ? stored : (prefersDark ? 'dark' : 'light');
+          var theme = (urlTheme === 'dark' || urlTheme === 'light')
+            ? urlTheme
+            : (stored === 'dark' || stored === 'light' ? stored : (prefersDark ? 'dark' : 'light'));
           document.documentElement.dataset.theme = theme;
           document.documentElement.style.colorScheme = theme;
+
+          var urlLang = params.get('lang');
+          var storedLang = localStorage.getItem('pi-gate-lang');
+          var lang = (urlLang === 'zh' || urlLang === 'en')
+            ? urlLang
+            : (storedLang === 'zh' || storedLang === 'en' ? storedLang : 'en');
+          document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
         } catch (e) {
           document.documentElement.dataset.theme = 'light';
+          document.documentElement.lang = 'en';
         }
       })();
     </script>
